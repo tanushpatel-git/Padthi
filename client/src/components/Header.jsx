@@ -54,6 +54,7 @@ const Header = () => {
         <nav style={{ display: 'flex', gap: '28px', alignItems: 'center' }}>
           {user ? (
             <>
+              <Link to="/" style={{ color: 'var(--text-main)', fontWeight: '600', fontSize: '15px' }}>Home</Link>
               <Link to="/dashboard" style={{ color: 'var(--text-main)', fontWeight: '600', fontSize: '15px' }}>Dashboard</Link>
               <Link to="/materials" style={{ color: 'var(--text-main)', fontWeight: '600', fontSize: '15px' }}>Materials</Link>
               <Link to="/quiz" style={{ color: 'var(--text-main)', fontWeight: '600', fontSize: '15px' }}>Quiz</Link>

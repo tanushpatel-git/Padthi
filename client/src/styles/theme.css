@@ -290,8 +290,97 @@ a:hover {
 .alert-error { background-color: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 .alert-info { background-color: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
 
+/* Hero Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(140px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(140px) rotate(-360deg); }
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: 0; }
+}
+
+.hero-float { animation: float 6s ease-in-out infinite; }
+.hero-float-slow { animation: floatSlow 8s ease-in-out infinite; }
+.hero-float-delay { animation: float 7s ease-in-out infinite 1s; }
+.hero-pulse { animation: pulse 3s ease-in-out infinite; }
+
+.hero-gradient-text {
+  background: linear-gradient(135deg, var(--secondary), #f97316, var(--secondary-dark), var(--secondary));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 4s ease infinite;
+}
+
+.hero-shimmer-badge {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Mock Dashboard */
+.mock-card {
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  overflow: hidden;
+}
+
+.mock-progress-bar {
+  height: 6px;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.mock-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+}
+
 @media (max-width: 768px) {
   .container { padding: 0 16px; }
   .card { padding: 24px; }
   .btn { padding: 10px 20px; font-size: 14px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .hero-split { flex-direction: column !important; }
+  .hero-visual { margin-top: 48px !important; }
 }
